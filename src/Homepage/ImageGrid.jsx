@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { builderData } from "../lib/builder-data";
 import ContactFormModal from "../about/ContactFormModal "; // Import the ContactFormModal component
 
 // ContactSection Component
@@ -82,16 +83,22 @@ function ContactSection() {
   );
 }
 
+// Built-in builders, shown until (or instead of) the backend's images
+const fallbackGrid = Object.entries(builderData).map(([key, builder]) => ({
+  id: key,
+  imageUrl: builder.heroImage,
+  alt: builder.name,
+  title: builder.name,
+}));
+
 // ImageGrid Component
 export function ImageGrid() {
   const navigate = useNavigate();
-  const [gridData, setGridData] = useState([]);
+  const [gridData, setGridData] = useState(fallbackGrid);
   const [mainImage, setMainImage] = useState({
     url: "https://southcoastimprovement.com/wp-content/uploads/2025/03/8254661.jpg",
     alt: "Construction site background",
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   // Base URL for the backend (adjust as needed)
   const BASE_URL = "https://real-estate-back-end-project-2.onrender.com/";
@@ -100,8 +107,6 @@ export function ImageGrid() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        setLoading(true);
-
         // Fetch main background image
         const mainImageResponse = await fetch("https://real-estate-back-end-project-2.onrender.com/api/image");
         if (!mainImageResponse.ok) {
@@ -142,11 +147,12 @@ export function ImageGrid() {
           };
         });
 
-        setGridData(transformedGridData);
-        setLoading(false);
+        if (transformedGridData.length > 0) {
+          setGridData(transformedGridData);
+        }
       } catch (err) {
-        setError(err.message);
-        setLoading(false);
+        // Keep showing the built-in builders when the backend is unavailable
+        console.error("Error fetching home page images:", err);
       }
     };
 
@@ -162,14 +168,6 @@ export function ImageGrid() {
     const encodedImg = encodeURIComponent(item.imageUrl || "");
     navigate(`/explore/${builderKey}?img=${encodedImg}`, { state: { imageUrl: item.imageUrl, title: item.title } });
   };
-
-  if (loading) {
-    return <div className="text-white text-center py-20">Loading...</div>;
-  }
-
-  if (error) {
-    return <div className="text-red-500 text-center py-20">Error: {error}</div>;
-  }
 
   return (
     <div className="relative w-full bg-gray-900 font-sans">

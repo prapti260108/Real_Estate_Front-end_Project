@@ -33,7 +33,7 @@ const ResidentialPage = () => {
     const fetchProjects = async () => {
       try {
         setLoading(true);
-        const response = await axios.get("https://real-estate-back-end-project-2.onrender.com/api/projects", {
+        const response = await axios.get("https://real-estate-back-end-project-2.onrender.com/api/projects", { timeout: 60000,
           params: { projectCategory: "Residential" },
         });
 

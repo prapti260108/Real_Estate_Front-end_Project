@@ -183,7 +183,7 @@ export default function Media() {
     const fetchMediaItems = async () => {
       try {
         setIsLoading(true)
-        const response = await fetch(`${API_BASE_URL}/api/media`)
+        const response = await fetch(`${API_BASE_URL}/api/media`, { signal: AbortSignal.timeout(15000) })
         
         if (!response.ok) {
           throw new Error(`Failed to fetch media items: ${response.status}`)

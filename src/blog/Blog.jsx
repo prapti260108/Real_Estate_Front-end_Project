@@ -17,7 +17,7 @@ export default function Blog() {
     const fetchBlogPosts = async () => {
       try {
         setLoading(true)
-        const response = await fetch(`${API_BASE_URL}/blog`)
+        const response = await fetch(`${API_BASE_URL}/blog`, { signal: AbortSignal.timeout(15000) })
 
         if (!response.ok) {
           throw new Error(`Failed to fetch blog posts: ${response.status}`)

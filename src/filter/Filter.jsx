@@ -247,7 +247,7 @@ export default function RealEstatePage() {
     const fetchProperties = async () => {
       try {
         setLoading(true);
-        const response = await fetch("https://real-estate-back-end-project-2.onrender.com/api/projects", {
+        const response = await fetch("https://real-estate-back-end-project-2.onrender.com/api/projects", { signal: AbortSignal.timeout(60000),
           method: "GET",
           headers: {
             "Content-Type": "application/json",
