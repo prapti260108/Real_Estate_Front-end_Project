@@ -23,7 +23,7 @@ const About = () => {
       try {
         setLoading(true)
 
-        const teamResponse = await fetch(`${API_BASE_URL}/team`)
+        const teamResponse = await fetch(`${API_BASE_URL}/team`, { signal: AbortSignal.timeout(15000) })
         let teamData = []
 
         if (teamResponse.ok) {
@@ -52,7 +52,7 @@ const About = () => {
         }
 
         // Fetch slider images
-        const sliderResponse = await fetch(`${API_BASE_URL}/slider`)
+        const sliderResponse = await fetch(`${API_BASE_URL}/slider`, { signal: AbortSignal.timeout(15000) })
         let sliderData = []
 
         if (sliderResponse.ok) {

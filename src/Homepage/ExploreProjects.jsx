@@ -23,6 +23,8 @@ const ExploreProjects = () => {
     if (!u) return null;
     const s = String(u).replace(/\\/g, "/");
     if (s.startsWith("http://") || s.startsWith("https://")) return s;
+    // Images bundled with this site, not backend uploads
+    if (s.startsWith("/images/") || s === placeholderHero) return s;
     if (s.includes("uploads/")) {
       return s.startsWith("/") ? `https://real-estate-back-end-project-2.onrender.com${s}` : `https://real-estate-back-end-project-2.onrender.com/${s}`;
     }
